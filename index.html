@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Night Market</title>
-<meta name="claude:search" content="A low poly 3D tycoon game set in a Filipino night market with four streets: street food, ukay-ukay thrift stalls, desserts and a perya with a duck toss, balloon darts, a color game and a Ferris wheel. Famous visitors like a food blogger and Señora Segunda drop by. You carry stacks, serve crowds, collect pesos, hire helpers and roll out tarps when it rains. Idle arcade tycoon and stacking game for touch or keyboard.">
+<meta name="claude:search" content="A low poly 3D tycoon game set in a Filipino night market with four streets: street food, ukay-ukay thrift stalls, desserts and a perya with a duck toss, balloon darts, a color game and a Ferris wheel. Famous visitors like a food blogger and Señora Segunda drop by, riders pick up online orders, and Ate Minerva sells live. You carry stacks, serve crowds, collect pesos, hire helpers and roll out tarps when it rains. Idle arcade tycoon and stacking game for touch or keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
 <style>
@@ -74,6 +74,8 @@ body:has(#go[hidden]) #up{bottom:20px}
 @media(max-height:700px){#dawn{padding:12px}#card{padding:18px 20px 16px}#card h2{font-size:28px}#card dl{margin-top:8px;font-size:16px}#card dl div{padding:4px 0}#card .sum dd{font-size:26px}#next{height:50px;margin-top:12px}#ask{padding:12px;overflow-y:auto;place-items:safe center}#ask>div{padding:18px 20px 8px}#ask h2{font-size:21px}#ask strong{font-size:32px;margin-top:6px}#yes{margin-top:12px;height:50px}}
 @media(max-width:350px){#go,#up{height:50px;font-size:15px;padding:0 12px}#go svg{width:26px}#day{left:88px;font-size:12px;gap:4px;padding:0 6px}#goal{font-size:13px;gap:5px;padding:0 7px}#rate{padding:0 7px}}
 #how{margin:0 0 12px 12px;font-size:14px;color:#cfc0e8}
+#oo{position:fixed;left:12px;top:134px;height:32px;display:flex;align-items:center;gap:7px;padding:0 9px 4px;background:#fff;color:var(--deep);font-size:15px;font-weight:900;pointer-events:none}#oo[hidden]{display:none}#oo span{display:flex;align-items:center}#oo img{width:24px;height:24px}#oo .ok{color:#0d9a8b}#oo .no{color:#e0263a}#oo em{font-style:normal;font-size:12px;color:#0d9a8b;margin-left:1px}#oo i{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--teal)}#oo.mad i{background:#ff3b4e}#oo b{font-size:13px}
+#cardr{list-style:none;margin:14px 0 0;padding:0}#cardr li{padding:9px 12px;background:#fff6ff;color:var(--deep);font-size:15px;line-height:1.3;font-weight:500}#cardr li+li{margin-top:6px}#cardr b{display:block;color:#d97a00;font-size:14px;letter-spacing:1px}#cardr small{display:block;font-size:13px;color:#6a5688;margin-top:2px}
 #hint{position:fixed;left:50%;top:168px;transform:translateX(-50%);background:#fff;color:var(--deep);font-weight:700;padding:9px 18px;text-align:center;width:max-content;max-width:88vw}
 #hint.rush{background:var(--sun)}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -105,6 +107,7 @@ body:has(#go[hidden]) #up{bottom:20px}
 <div id="rate" hidden aria-label="Star rating"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L10 14.9 4.4 18l1.3-6.2L1 7.5l6.3-.7z" fill="#ffd23f"/></svg><span>4.0</span></div>
 <div id="goal" hidden><b></b><span></span></div>
 <div id="day" hidden><b></b><time></time><span></span></div>
+<div id="oo" hidden></div>
 <div id="hint" class="cut" role="status" hidden></div>
 <button id="up" class="cut" hidden>Upgrades</button>
 <button id="go" class="cut" hidden><span>Street Food</span><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M2 19V9l4-6h11l3 6v10z" fill="#ff4f81"/><path d="M6 9l2-4h7l2 4z" fill="#fff"/><path d="M20 12h6l5 7H20z" fill="#1c1133"/><circle cx="8" cy="21" r="5" fill="#1c1133"/><circle cx="28" cy="21" r="5" fill="#1c1133"/><circle cx="8" cy="21" r="2" fill="#fff"/><circle cx="28" cy="21" r="2" fill="#fff"/></svg></button>
@@ -169,7 +172,7 @@ body:has(#go[hidden]) #up{bottom:20px}
   <div id="rows"></div>
   <button id="reset">Start over from zero</button><button id="resetH" hidden>Start over in Hard mode</button>
 </section>
-<div id="dawn" hidden><i></i><b></b><div id="card" class="cut" role="dialog" aria-modal="true" aria-labelledby="cardh"><h2 id="cardh"></h2><p id="cards"></p><p id="cardg"></p><dl id="cardb"></dl><p id="cardn"></p><p id="cardt"></p><button id="next" class="cut"></button><button id="cardc">Copy save code</button></div></div>
+<div id="dawn" hidden><i></i><b></b><div id="card" class="cut" role="dialog" aria-modal="true" aria-labelledby="cardh"><h2 id="cardh"></h2><p id="cards"></p><p id="cardg"></p><dl id="cardb"></dl><ul id="cardr" aria-label="Reviews tonight"></ul><p id="cardn"></p><p id="cardt"></p><button id="next" class="cut"></button><button id="cardc">Copy save code</button></div></div>
 <div id="code" hidden><div class="cut" role="dialog" aria-modal="true" aria-labelledby="codeh"><header><h2 id="codeh">Save code</h2><button id="codex" aria-label="Close">×</button></header><section id="codes"><p>Your game can be erased when you leave this page. Copy a new code each time before you go, then paste it here to get your game back.</p><p id="codew"></p><textarea id="codeo" readonly aria-label="Your save code"></textarea><button id="codec" class="cut">Copy save code</button></section><h3>Have a save code?</h3><textarea id="codei" aria-label="Paste your save code" placeholder="Paste it here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p id="codem" role="status"></p><button id="codel" class="cut">Load this game</button></div></div>
 <div id="ask" hidden><div class="cut" role="dialog" aria-modal="true" aria-labelledby="askh"><h2 id="askh"></h2><p id="askp"></p><strong id="askc"></strong><button id="yes" class="cut"></button><button id="no"></button></div></div>
 <div id="fin" hidden><div class="cut" role="dialog" aria-modal="true" aria-labelledby="finh"><p id="finm">Night Market</p><h2 id="finh">The whole market is yours!</h2><dl id="finb"></dl><p id="finn"></p><button id="stay" class="cut">Keep playing</button><button id="hard" class="cut">Start in Hard mode</button><button id="again">Start a new market</button></div></div>
@@ -258,14 +261,14 @@ const icon={};
 { const s2=new T.Scene();s2.add(new T.HemisphereLight('#fff','#a88',1.05));const d=new T.DirectionalLight('#fff',.4);d.position.set(1,3,2);s2.add(d);
   const oc=new T.OrthographicCamera(-.6,.6,.6,-.6,.1,10);oc.position.set(0,1.6,3);oc.lookAt(0,.2,0);
   const r2=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r2.setSize(96,96);
-  for(const k of ['fish','kik','isaw','cal','tea','halo','ice','coffee']){const g=TYPES[k].geo.clone(),m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true}));if('fish kik isaw'.includes(k))m.rotation.z=.6;else m.position.y=-.1;s2.add(m);r2.render(s2,oc);icon[k]=r2.domElement.toDataURL();s2.remove(m)}
+  for(const k of ['fish','kik','isaw','cal','tea','halo','ice','coffee','shirt','pair','cap','bag']){const g=TYPES[k].geo.clone(),m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,color:{shirt:'#ff5d8f',pair:'#2fd0be',cap:'#4a6cff',bag:'#ff7a3c'}[k]||'#fff'}));if(k=='shirt')m.rotation.x=.9;if('fish kik isaw'.includes(k))m.rotation.z=.6;else m.position.y=-.1;s2.add(m);r2.render(s2,oc);icon[k]=r2.domElement.toDataURL();s2.remove(m)}
   r2.dispose();r2.forceContextLoss&&r2.forceContextLoss(); }
 
 /* ---------- streets ---------- */
 const BAND=11, BZ=[0,-150,150,300];
 const STREETS=[
  {n:'Street Food',s:'Street Food',gate:'s0',sky:'#3a2468',g:['#4a3a72','#4b4482','#564f92','#7a4f8e'],b:['#6b3f86','#874a7c','#4d4a92','#3f6a8c','#94516a','#5a3b80'],cl:[-39,7.4],cam:[-35,2],l:[-2.4,-13.4,-24.4,-35.4]},
- {n:'Ukay Street',s:'Ukay-Ukay',gate:'g1',first:'s3',sky:'#174448',g:['#255048','#2c5a66','#37707a','#3b7f69'],b:['#2f7a6a','#2d6575','#4a8060','#28606a','#3d8a78','#356a58'],cl:[-52,7.6],cam:[-49,3],l:[-5.9,-19.9,-33.9,-47.9]},
+ {n:'Ukay Street',s:'Ukay-Ukay',gate:'g1',first:'s3',sky:'#174448',g:['#255048','#2c5a66','#37707a','#3b7f69'],b:['#2f7a6a','#2d6575','#4a8060','#28606a','#3d8a78','#356a58'],cl:[-52,11.2],cam:[-49,6.5],l:[-5.9,-19.9,-33.9,-47.9]},
  {n:'Dessert Street',s:'Desserts',gate:'g2',first:'s4',sky:'#1f4470',g:['#2d4a78','#33558c','#3a639b','#3b7490'],b:['#2f5f8f','#3f4f94','#2f7f86','#5a4a9a','#35638a','#466fa8'],cl:[-39,7.4],cam:[-35,2],l:[-2.4,-13.4,-24.4,-35.4]},
  {n:'Perya Street',s:'Perya',gate:'g3',first:'s6',sky:'#4a1a44',g:['#5a2450','#5b3270','#6d3c80','#8f3d68'],b:['#8a3560','#6d3580','#a04a5a','#5a3a86','#94405f','#7a3570'],cl:[-34.3,7],cam:[-37,2],l:[-4.6,-15.6,-26.6]}];
 const W=[],L=[]; // world parts: lit, glowing
@@ -625,6 +628,7 @@ U.build=(k,anim)=>{
   if(k=='m'){let a=person({geo:cashGeo,arm:armG('#efbd8f'),leg:legs[2]});a.x=1.6;a.z=U.z+4.8;a.rot=Math.PI/2;U.cashier=a;
     a=person({geo:staffGeo,arm:armG('#b9774a'),leg:legs[1]});a.x=PALLET;a.z=U.z-.4;U.crew.push(a)}
 };
+U.takeOne=b=>{b.n--;b.ready=Math.min(b.ready,b.n);return rnd()};U.giveBack=()=>{const b=U.bins.find(b=>b.n+b.inc<BINCAP);if(b)b.n++;return b};
 U.messy=()=>U.floor.length>5||U.bins.some(b=>b.n<1||(U.mode=='shoe'?b.ready<1:U.mode!='cap'&&b.mess>=7));
 U.clear=()=>{for(const g of U.groups)scene.remove(g);for(const a of[...U.crew,U.folder,U.cashier])if(a)scene.remove(a.g);for(const b of U.bins)b.el.remove();for(const c of U.shop){c.g.visible=false;c.worn=null;freeBodies.push(c)}Object.assign(U,{open:false,bales:0,t:0,bins:[],till:0,groups:[],crew:[],folder:null,cashier:null,shop:[],floor:[]})};
 function takeBale(a,max){if(U.bales<1||a.stack.filter(t=>t.startsWith('bale')).length+a.inc>=max)return;U.bales--;a.inc++;a.pt=BT;const k=a.stack.length+a.inc-1;fly(BT,balePos(U.bales),()=>stackPos(a,k),()=>{a.inc--;a.stack.push(BT)},.25);return true}
@@ -886,7 +890,7 @@ function balloonStep(dt){
     else if(c.st=='play'){if(moveTo(c,3.55+n*1.15,tz,c.sp,dt)){c.rot=-Math.PI/2-.35;if(n==0){c.act-=dt;up=c.act>.55;if(fret(c,B,dt,c.got<3&&!c.inc&&(wet(B)||!B.air.some(v=>v>=1))))continue;
       if(c.got<3&&c.act<=0&&!wet(B)&&throwDart(c))c.act=.9;
       if(c.got>=3&&!c.inc){
-        const bare=B.pz<1,amt=Math.round(fee(180)*(bare?.5:1));G.served++;B.till+=amt;for(let j=0;j<4;j++)setTimeout(()=>fly('cash',[c.x-.4,1.2,c.z],()=>mat(B),()=>{}),j*50);if(B.cashier)floatText('+'+peso(amt),2.3,1.4,B.z+3.6);
+        const bare=B.pz<1;if(bare)DY.bare++;const amt=Math.round(fee(180)*(bare?.5:1));G.served++;B.till+=amt;for(let j=0;j<4;j++)setTimeout(()=>fly('cash',[c.x-.4,1.2,c.z],()=>mat(B),()=>{}),j*50);if(B.cashier)floatText('+'+peso(amt),2.3,1.4,B.z+3.6);
         if(c.hits>=3&&award(c,B)){c.won=true;floatText('Winner!',c.x,2.8,c.z);if(ST==3&&Math.random()<.3)later(c,'hit',.3)}
         c.q.splice(0,1);c.st='out';c.t0=.7}}}}
     else if(c.st=='out'){c.v=0;c.t0-=dt;if(c.t0<=0&&moveTo(c,c.lane,c.z-.01,c.sp,dt)||Math.abs(c.x-c.lane)<.1)c.st='bye'}
@@ -1116,7 +1120,7 @@ function patience(c,dt){ // front of the line only; true = gave up
   const f=Math.max(0,c.pat/patMax(c));c.el.style.setProperty('--p',f);c.el.classList.toggle('mad',f<.35);
   return c.pat<=0&&!c.inc;
 }
-function giveUp(c){G.lost++;c.s.stock+=c.stack.filter(t=>t==c.s.t).length&&c.got?Math.min(c.got,c.stack.length):0;c.stack.splice(c.stack.length-Math.min(c.got,c.stack.length));rate(G.hard?-HARD.star:-.16);floatText(wet(c.s)?'Soaked!':'Too slow!',c.x,2.7,c.z,'bad');if(Math.abs(c.z-cz)<14)tone(200,.25,'sawtooth',.05,110);leave(c,true)}
+function giveUp(c){G.lost++;if(wet(c.s))DY.wet++;c.s.stock+=c.stack.filter(t=>t==c.s.t).length&&c.got?Math.min(c.got,c.stack.length):0;c.stack.splice(c.stack.length-Math.min(c.got,c.stack.length));rate(G.hard?-HARD.star:-.16);floatText(wet(c.s)?'Soaked!':'Too slow!',c.x,2.7,c.z,'bad');if(Math.abs(c.z-cz)<14)tone(200,.25,'sawtooth',.05,110);leave(c,true)}
 function tip(c,s,amt){G.served++;bump('sell:'+s.t,c.want);if(c.li!=VLI&&s.sn==ST&&Math.random()<.5){const f0=c.pat/patMax(c),q=Math.random();later(c,f0<.35?'wait':q<.35?s.t:q<.75?'yum':'meh')}const f=c.pat/patMax(c);let m=1;if(f>.7){m+=.02*G.rate;rate(.012)}else if(f>.35)rate(.004);if(WX.on&&s.covOn)m+=.2+.04*lv('tarp');if(s.t=='coffee'&&WX.on)m+=.6;if(s.t=='ice')m+=WX.on?-.5:.2;return Math.round(amt*m)}
 
 /* ---------- music: one original looping tune per street, played live ---------- */
@@ -1178,7 +1182,7 @@ function sweep(){
   endConvo();for(const s of stalls)s.seats=[null,null,null,null];
   crowd.length=0;
   // cooked food does not keep: counters and trays start the new day empty (clothes, boxes and balls stay)
-  tossed=0;for(const s of stalls){tossed+=s.stock;s.stock=0;s.inc=0;for(const c of s.cook){tossed+=c.n;c.n=0;c.inc=0;c.t=0}}
+  ooClear();liveClear();tossed=0;for(const s of stalls){tossed+=s.stock;s.stock=0;s.inc=0;for(const c of s.cook){tossed+=c.n;c.n=0;c.inc=0;c.t=0}}
   for(const s of stalls){s.slots=[[],[],[]];if(s.till){earn(s.till);s.till=0}}
   for(const u of UK){for(const c of u.shop){if(c.got&&(c.st=='dig'||c.st=='pay')){G.served++;u.till+=Math.round(c.val)}else if(c.worn&&!c.got)c.b.n++;home(c)}u.shop=[];for(const b of u.bins)b.spots=[null,null];if(u.till){earn(u.till);u.till=0}u.spT=0}
   for(const c of [...P.folk,...B.folk,...C.folk,...FW.ride])home(c);
@@ -1202,6 +1206,7 @@ function settle(){
   $('cardh').textContent=`Day ${G.day} is over`;
   $('cards').textContent=`You served ${G.served} ${G.served==1?'customer':'customers'}`+(G.lost?`, and ${G.lost} walked out.`:'. Nobody walked out!');
   $('cardb').innerHTML=[['Sales',peso(s),''],...(b?[['Goal bonus',peso(b),'plus']]:[]),['Ingredients and stock','−'+peso(i),'out'],['Wages','−'+peso(w),'out'],[n<0?'Loss':'Profit',(n<0?'−':'')+peso(Math.abs(n)),'sum'],...(G.start==null?[]:[...(Math.abs(G.start)>=1?[[G.start<0?'Utang from yesterday':'Cash you started with',(G.start<0?'−':'')+peso(Math.abs(G.start)),G.start<0?'out':'']]:[]),...(G.spent>=1?[['Stalls and upgrades','−'+peso(G.spent),'out']]:[])]),G.owe>=1?['Utang',peso(G.owe),'out']:['Cash on hand',peso(G.money),'']].map(([a,b,c])=>`<div class="${c}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('cardr').innerHTML=revHtml(reviewsToday());DY=DAY0();
   if(tossed)$('cards').textContent+=` ${tossed} leftover ${tossed==1?'item was':'items were'} thrown out.`;
   $('cardg').textContent=g?(g.done?'Goal done: ':'Goal missed: ')+goalText(g)+(g.done||g.k=='calm'?'':`. You got ${g.k=='sales'?peso(g.p):Math.floor(g.p)}.`):'';$('cardg').className=g&&g.done?'ok':'';
   $('cardn').textContent=G.owe>=1?`Your first ${peso(G.owe)} in sales tomorrow will pay off your utang.`:'';$('cardn').hidden=G.owe<1;
@@ -1308,7 +1313,10 @@ const VTALK=[['Uy, si ano!','Sino?','’Yung food blogger!','Ahh. Sino nga?'],['
 Object.assign(LINES,{vhi:['Hi guys, welcome back sa vlog!','Guys, legit ba ’to? Tara, alamin natin.','Hindi ’to sponsored, guys. Sana.'],vwait:['Ang tagal, guys. Naka-live pa naman ako.','Guys, content na rin ’tong paghihintay.'],vfish:['Fishball check! Tatlong sawsawan, walang pinipili.'],vkik:['Kikiam, guys. Bawal itanong kung ano’ng laman.'],visaw:['Isaw, guys. Kapit lang, mga bituka.'],vcal:['Calamares! Ang squid na may ambisyon.'],vtea:['Milk tea, guys. 100% sugar, 0% regrets.'],vhalo:['Halo-halo! Hinalo ko na. ’Wag kayong magalit.'],vice:['Sorbetes, guys. Bilis, natutunaw na ’yung content!'],vcoffee:['Kape muna. Tatlong araw na akong gising.'],
  vyum:['Guys. GUYS. Ang sarap.','10 out of 10. ’Yung pusa, 11.','Uubusin ko muna bago ko i-review.'],vbad:['One star. Para sa pusa.','’Wag dito, guys. Na-lowbat na ako kakahintay.'],
  dhi:['Mga kapatid, may bagong bagsak!','Hello! Simple lang ako ngayong gabi.','Sa ukay lang ako kumakalma.'],dcloth:['Balenciyaga, ₱35. Himala!','Balenciyaga! ₱35! Mas mahal pa ’yung parking ko.','Guccing? May butas. Ibig sabihin, vintage.'],dshoe:['Nikey! ’Yung may extra letter, limited edition ’yan.','Adidos. Dalawa talaga, kasi dos.'],dcap:['Pooma! ’Yung pusa, nakaupo lang.','New Errer. Bagay sa ex ko.'],dbag:['Louie Batton! Sinagot ang dasal ko.','Louie Batton! Kukunin ko lahat.','Hermis! Mas mura pa sa keychain ko.','Channel? Anong channel? Two?'],
- dmess:['Patawarin ang nagtupi nito.','Ay. Parang kwarto ng pamangkin ko.','Ang gulo. Parang ex ko.','Hahanapin ko pa ba, o hahanapin ako?'],dbye:['Humayo kayo at mag-ukay.','Ang saya! Wala akong binili sa mall nang ganito.','Driver! Dalhin mo ’yung truck.'],dno:['Babalik ako. ’Pag nakatupi na.'],
+ dmess:['Patawarin ang nagtupi nito.','Ay. Parang kwarto ng pamangkin ko.','Ang gulo. Parang ex ko.','Hahanapin ko pa ba, o hahanapin ako?'],dbye:['Humayo kayo at mag-ukay.','Ang saya! Wala akong binili sa mall nang ganito.','Driver! Dalhin mo ’yung truck.'],dno:['Babalik ako. ’Pag nakatupi na.','Ipagdarasal ko ang mga tupi n’yo.','Nagpa-salon pa naman ako para dito.','Uuwi na ako. Sa malinis.','Hindi ako galit. Disappointed lang. Tulad ng nanay mo.'],
+ lhi:['Mga mi, naka-live na tayo! Pa-share naman!','Hello sa tatlong nanonood! Hi, Ma!'],lsell:['Isa lang ’to, mga mi! Ay, may isa pa pala.','Bawal joy reserve! Nakikita ko kayo!','Hindi ’to luma, mi. May experience lang.','Last price na ’yan! Kahapon pa.','Medium ’to. Pero ’pag naniwala ka, large.'],lout:['Wait lang, mga mi. Nasa’n na ’yung staff ko?','Kwentuhan muna tayo, mga mi. Kumusta kayo?'],lbye:['Thank you, mga mi! ’Yung joy reserve, alam ko address n’yo.','End live na! Paano ba ’to i-end?'],
+ lcom:['Mine po! Ay, wrong live.','HM po?','₱35. Nasa screen na, mi.','May small po ba? Pang-aso.','Pa-flash ulit nung blue. Blue ba ’yon?','Mine! Tanong ko muna kay mister.','Ate, naka-mute ka.','COD po ba? Bukas pa sweldo ko.'],
+ rhi:['Pick-up po! Para kay “Bebe Ko.”','Boss, order po. Naka-double park ako.','Nandito na po ako. Sabi ng app, kanina pa.'],rlate:['Boss, malapit na bang matapos? ’Yung customer, tumatawag na.','Boss, tatlong “asan na po” na ’to.'],rgo:['Salamat, boss! Five stars, ha?','Ayos! Hindi ko babawasan. Promise.','Ingat, boss. Ako rin.'],roff:['Boss, cancelled na. Akin na lang ’to?','Cancelled. ’Yung gas ko, sino magbabayad?','Nag-cancel na. Nagluto na lang daw siya.'],
  brk:['Break lang, boss. Promise, mabilis lang.','CR lang ako. Matagal ’to.','Upo lang ako. Kahit isang kanta.']});
 const VL={t:R(110,70),c:null,hype:0,sn:0,gos:null,last:[],tag:Object.assign(document.createElement('div'),{className:'tag',textContent:'Si Ano, food blogger',hidden:true})};VL.tag.style.color='#ffd23f';lab.append(VL.tag);
 // Ukay Street gets its own star: a rich lady who only shops where it is tidy
@@ -1325,7 +1333,7 @@ function donya(dt){
     if(c.t0<=0){const good=!U.messy();if(good){const amt=Math.round(U.base*14*(1+.1*lv('price')));U.till+=amt;G.served++;DN.ok++;if(c.stack.length<4)c.stack.push('bag:'+(DN.ok*2%9));floatText('+'+peso(amt),c.x,3,c.z);if(ST==1)chord([784,988,1319])}else floatText('Too messy!',c.x,3,c.z,'bad');
       asks.length=Math.min(asks.length,5);starSay(c,good?'d'+U.mode:'dmess',0);c.st='talk';c.t0=2.6}}
   else if(c.st=='talk'){c.v=0;c.t0-=dt;if(c.t0<=0){c.st='back'}}
-  else if(c.st=='back'){if(moveTo(c,c.lane,U.z+2.5,c.sp,dt)){DN.stops.shift();if(DN.stops.length)c.st='walk';else{c.st='bye';const good=DN.ok>DN.n/2;starSay(c,good?'dbye':'dno',.2);
+  else if(c.st=='back'){if(moveTo(c,c.lane,U.z+2.5,c.sp,dt)){DN.stops.shift();if(DN.stops.length)c.st='walk';else{c.st='bye';const good=DN.ok>DN.n/2;starSay(c,good?'dbye':'dno',.2);DY.vip.push(good?'sgood':'sbad');
       if(good){VL.hype=40;VL.sn=1;VL.after=9;rate(.3);say('Señora Segunda loved it! Shoppers are on their way',5,true);chord([523,659,784,1047,1319])}else{rate(G.hard?-.4:-.2);say('Too messy for Señora Segunda. Your rating took a small hit',4,true)}}}}
   else if(moveTo(c,c.lane,BZ[1]-76,c.sp,dt)){donyaEnd();return}
   animate(c,dt,c.stack.length||busy);if(busy){c.a1.rotation.x=-1.1+Math.sin(time*11)*.5;c.a2.rotation.x=-1.1-Math.sin(time*11)*.5}
@@ -1351,7 +1359,7 @@ function gossipStep(dt){ // two people nearby, taking turns; gives up quietly if
   else{g.t=.25;if((g.late+=.25)>(g.i?6:8))VL.gos=null}
 }
 function review(c,good){ // one review per visit
-  VL.c=null;VL.sn=c.s.sn;starSay(c,good?'vyum':'vbad',.2);
+  VL.c=null;VL.sn=c.s.sn;DY.vip.push(good?'vgood':'vbad');starSay(c,good?'vyum':'vbad',.2);
   if(good){VL.hype=40;rate(.3);say('Great review! Everyone’s coming to try it',5,true);chord([523,659,784,1047,1319]);floatText('10/10!',c.x,3.2,c.z);VL.after=9}
   else{rate(G.hard?-.6:-.4);say('Bad review. Your rating took a hit',4,true);tone(220,.5,'sawtooth',.06,90)}
 }
@@ -1367,11 +1375,144 @@ function blogger(dt){
     if(c.shown&&!c.sulk&&c.pat<patMax(c)*.5){c.sulk=1;starSay(c,'vwait',0)}return}
   if(G.tut<4||done()<6||FIN.on||ST==3)return;
   VL.t-=dt;if(VL.t>0||WX.on||WX.warn||J||G.dayT>DAY-75)return;
-  if(ST==1){const l=UK.filter(u=>u.open);if(l.length<2){VL.t=5;return}VL.t=R(420,240);donyaStart(l);return}
+  if(ST==1){if(LV.st!='off'){VL.t=4;return}const l=UK.filter(u=>u.open);if(l.length<2){VL.t=5;return}VL.t=R(420,240);donyaStart(l);return}
   const l=stalls.filter(s=>s.open&&s.sn==ST).sort((a,b)=>b.z-a.z);if(l.length<2){VL.t=5;return} // front to back, one stop at every open stall
   const c=spawn(l[0],R(6.4,5.8),BZ[ST]+17,false,VLI);if(!c){VL.t=3;return}
   Object.assign(c,{want:2,hi:0,sulk:0,bit:0,sp:3.6,tour:l.slice(1)});VL.c=c;VL.t=R(420,240);say(`A food blogger is here! ${l.length} stalls to review, so keep them stocked`,6,true);chord([659,880,1175]);
 }
+
+/* ---------- online orders: a rider waits at the pickup table and you gather the items yourself ---------- */
+const OT=n=>[.6,BZ[n]+6.6],OO={o:null,t:R(25,15),st:'off',r:null,sig:'',seen:false},ooStreet=n=>n==0||n==2;
+for(const n of[0,2]){const [x,z]=OT(n),g=new T.Group(),p=[['box','#19c3b2',2.4,.8,.95,0,.42,0],['box','#fff6ff',2.6,.12,1.15,0,.88,0]];for(let i=0;i<5;i++)p.push(['box',i%2?'#fff6ff':'#ffd23f',.48,.3,.05,-.96+i*.48,.62,.5]);g.add(mesh(p));const s=textPlane('PICK-UP','#1c1133',1.9,.5);s.rotation.x=-Math.PI/2;s.position.set(0,.05,-1.85);g.add(s);glow(g,'#ffdf9c',0,-.6,4,.35);g.position.set(x,0,z);g.visible=false;scene.add(g);OO['g'+n]=g}
+{const look={geo:personGeo({skin:'#b9774a',shirt:'#19c3b2',hair:'#ff7a3c',style:0,extra:[['ball','#ff7a3c',.82,.72,.8,0,1.6,-.05],['box','#1c1133',.5,.2,.08,0,1.46,.34]]}),arm:armG('#19c3b2'),leg:legs[2]};
+ const a=OO.r=person(look);a.cust=true;a.li=99;a.bike=mesh([['cyl','#1c1133',.7,.2,.7,0,.35,.75,0,0,Math.PI/2],['cyl','#1c1133',.7,.2,.7,0,.35,-.7,0,0,Math.PI/2],['box','#ff4f81',.34,.36,1.1,0,.62,-.1],['box','#ff4f81',.36,.7,.2,0,.8,.6,-.25],['box','#1c1133',.36,.1,.75,0,.86,-.3],['box','#e8def8',.9,.07,.07,0,1.2,.55],['box','#ffd23f',.8,.75,.7,0,1.3,-.9],['box','#fff6ff',.82,.12,.72,0,1.45,-.9]]);a.bike.add(mesh([['ico','#fff4c2',.2,.2,.14,0,.95,.74]],true));scene.add(a.bike);a.g.visible=a.bike.visible=false}
+const heldOf=(a,t)=>a.stack.reduce((n,x)=>n+(x==t),0)+(a.pt==t?a.inc:0);
+const ooNeed=t=>{const o=OO.o;if(!o||ST!=o.sn)return 0;const i=o.items.find(i=>i.t==t);return i?i.n-i.got-i.inc:0};
+function takeStock(a,s,cap){if(s.stock<1||a.stack.length+a.inc>=cap)return;s.stock--;a.inc++;const t=a.pt=s.t,k=a.stack.length+a.inc-1;fly(t,stockPos(s,s.stock),()=>stackPos(a,k),()=>{a.inc--;a.stack.push(t)},.22);return true}
+function ooStart(l){
+  const s=[...l].sort(()=>Math.random()-.5).slice(0,Math.random()<.45?2:3).sort((a,b)=>b.z-a.z),far=Math.max(...s.map(x=>x.k)),n=s.length==2?3:2;
+  const items=s.map(x=>({t:x.t,n:1+(Math.random()*n|0),got:0,inc:0})),max=(38+far*7)*(G.hard?.75:1);
+  OO.o={sn:ST,items,max,left:max,late:false};OO.st='in';const a=OO.r,b=BZ[ST];Object.assign(a,{x:8.6,z:b+23,rot:Math.PI,v:0,stack:[]});
+  say(OO.seen?'New online order!':'New online order! Grab the items yourself and bring them to the PICK-UP table',OO.seen?3.5:8,true);OO.seen=true;[880,1175,880,1175].forEach((q,i)=>setTimeout(()=>tone(q,.09,'square',.05),i*110));
+}
+function ooClear(){OO.o=null;OO.st='off';OO.t=R(25,15);OO.r.g.visible=OO.r.bike.visible=false;OO.r.stack=[]}
+function ooEnd(good){const o=OO.o,a=OO.r,[x,z]=OT(o.sn);OO.o=null;OO.st='out';OO.t=R(28,18);
+  if(good){const f=o.left/o.max,base=o.items.reduce((n,i)=>n+i.n*priceOf(i.t),0),tipv=f>.5?Math.round(base*.5):0,amt=base*2+tipv;earn(amt);G.served++;G.tot.online=(G.tot.online||0)+1;DY.on++;rate(.08);
+    floatText('+'+peso(amt),x,2.4,z);if(tipv)setTimeout(()=>floatText('Fast! +50% tip',x,3.2,z),350);for(let i=0;i<8;i++)setTimeout(()=>fly('cash',[x,1.1,z],()=>[player.x,1.2,player.z],()=>{},.3),i*40);chord([659,784,1047,1319]);starSay(a,'rgo')}
+  else{DY.off++;if(G.hard)rate(-.25);if(ST==o.sn){say('Online order cancelled',3);tone(300,.4,'sawtooth',.05,140)}starSay(a,'roff')}
+}
+function online(dt){
+  const a=OO.r;for(const n of[0,2])OO['g'+n].visible=ooStreet(n)&&(OO.on||0)>>n&1;
+  OO.on=0;for(const n of[0,2])if(G.tut>=4&&stalls.filter(s=>s.open&&s.sn==n).length>=3)OO.on|=1<<n;
+  if(OO.st!='off'){
+    const sn=a.sn,b=BZ[sn],[tx,tz]=OT(sn);a.g.visible=a.bike.visible=true;let ride=false;
+    if(OO.st=='in'){ride=true;if(moveTo(a,tx+.5,tz+2.2,7,dt)){OO.st='wait';starSay(a,'rhi')}}
+    else if(OO.st=='wait')a.v=0;
+    else if(OO.st=='out'){OO.hold=(OO.hold||0)+dt;a.v=0;if(OO.hold>1.8){ride=true;if(moveTo(a,9,b+24,8,dt)){OO.hold=0;OO.st='off';a.g.visible=a.bike.visible=false}}}
+    if(!ride)a.rot=Math.PI;animate(a,dt,true);a.g.position.y=.42+(ride?Math.abs(Math.sin(time*18))*.03:0);a.l1.rotation.x=a.l2.rotation.x=-1.1;a.bike.position.set(a.x,0,a.z);a.bike.rotation.y=a.g.rotation.y;
+  }
+  const o=OO.o;
+  if(o){o.left-=dt;const p=player,[x,z]=OT(o.sn);
+    if(!o.late&&OO.st=='wait'&&o.left<o.max*.3){o.late=true;starSay(a,'rlate')}
+    if(ST==o.sn&&p.act<=0&&near(p,x,z-.8,1.75))for(const i of o.items){if(i.got+i.inc>=i.n)continue;const k=p.stack.lastIndexOf(i.t);if(k<0)continue;const f=stackPos(p,k);p.stack.splice(k,1);i.inc++;const at=ooSpot(o,i,i.got+i.inc-1);fly(i.t,f,()=>at,()=>{i.inc--;i.got++},.24);p.act=.09;tone(560,.06,'sine',.12);break}
+    if(o.items.every(i=>i.got>=i.n))ooEnd(true);else if(o.left<=0&&!o.items.some(i=>i.inc))ooEnd(false);
+    return}
+  if(OO.st!='off'||!playing||FIN.on||!(OO.on>>ST&1))return;
+  OO.t-=dt;if(OO.t>0||(WX.warn&&!WX.on)||VL.c||G.dayT>DAY-61)return;a.sn=ST;ooStart(stalls.filter(s=>s.open&&s.sn==ST));
+}
+const ooSpot=(o,i,k)=>{const [x,z]=OT(o.sn),c=o.items.indexOf(i);return[x-.8+c*.8,.95+(k/2|0)*TYPES[i.t].h,z-.2+(k%2)*.4]};
+function drawOnline(){const o=OO.o;if(o&&o.sn==ST)for(const i of o.items)for(let k=0;k<i.got;k++)putT(i.t,...ooSpot(o,i,k),0,.85);
+  if(liveBar())return;
+  const on=playing&&o;$('oo').hidden=!on;if(!on){OO.sig='';return}
+  if(o.sn!=ST){const s=Math.max(0,Math.ceil(o.left)),k='away'+s;if(k!==OO.sig){OO.sig=k;$('oo').innerHTML=`<b>Order waiting on ${STREETS[o.sn].n}: ${s}s</b><i></i>`}const f=Math.max(0,o.left/o.max);$('oo').style.setProperty('--p',f);$('oo').classList.toggle('mad',f<.3);return}
+  const sg=o.items.map(i=>i.t+i.n+(i.got+Math.min(i.n-i.got,heldOf(player,i.t)))+i.got).join();
+  if(sg!==OO.sig){OO.sig=sg;$('oo').innerHTML='<b>Online</b>'+o.items.map(i=>{const h=Math.min(i.n,i.got+heldOf(player,i.t));return`<span class="${h>=i.n?'ok':''}"><img alt="${TYPES[i.t].name}" src="${icon[i.t]}">${i.got>=i.n?'✓':h+'/'+i.n}</span>`}).join('')+'<i></i>'}
+  const f=Math.max(0,o.left/o.max);$('oo').style.setProperty('--p',f);$('oo').classList.toggle('mad',f<.3)}
+const ooReady=()=>OO.o&&OO.o.sn==ST&&player.stack.length&&OO.o.items.every(i=>i.got+i.inc+heldOf(player,i.t)>=i.n);
+
+/* ---------- live selling on Ukay Street: keep four piles filled while Ate Minerva is on air ---------- */
+const LX=1.15,LZ=BZ[1]+9.1,LCAP=8,LHOLD=5,LKIND=['shirt','pair','cap','bag'],LV={st:'off',t:0,wait:R(14,8),did:false,piles:[6,6,6,6],inc:[0,0,0,0],view:0,sold:0,made:0,dry:0,sig:'',next:0,talk:0,com:0};
+const pileX=i=>LX-2.25+i*1.5,pileAt=(i,k)=>[pileX(i)-.28+(k%2)*.56,.78+(k/4|0)*(i==3?.36:.17),LZ-.22+((k/2|0)%2)*.44],liveOpen=()=>UK.every(u=>u.open),kindOf=t=>UK.findIndex(u=>u.kinds.includes(t.split(':')[0]));
+{const g=LV.g=new T.Group(),p=[],l=[],c=['#f2b90f','#ff5d6e','#4a8cff','#b46bff'];
+ for(let i=0;i<4;i++){const x=pileX(i)-LX;p.push(['box',c[i],1.4,.6,1.05,x,.32,0],['box','#fff6ff',1.44,.1,.1,x,.68,.52],['box','#fff6ff',1.44,.1,.1,x,.68,-.52],['box','#fff6ff',.1,.1,1.05,x+.68,.68,0],['box','#fff6ff',.1,.1,1.05,x-.68,.68,0])}
+ for(const a of[-1,1])p.push(['cyl','#f2e6ff',.12,2.3,.12,a*2.6,1.15,-2.3],['box','#8d7bb8',.7,.1,.9,a*2.6,.05,-2.3]);p.push(['cyl','#d9cdf5',.09,5.3,.09,0,2.2,-2.3,0,0,Math.PI/2]);
+ for(let i=0;i<13;i++){const q=shirts[(i*3)%8],x=-2.3+i*.385;p.push(['box',q,.24,1,.7,x,1.62,-2.3],['box',q,.24,.35,1,x,1.93,-2.3])}
+ p.push(['cyl','#3a3350',.09,1.9,.09,1.1,.95,2.1],['box','#1c1133',.42,.7,.07,1.1,2,2.05],['cyl','#3a3350',.9,.08,.9,1.1,.05,2.1]);l.push(['box','#9fe8ff',.36,.6,.03,1.1,2,2]);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;l.push(['ico','#fff4c2',.26,.26,.16,1.1+Math.cos(a)*.75,2.05+Math.sin(a)*.75,2.1])}
+ const f=[];for(let i=0;i<6;i++)for(let j=0;j<4;j++)f.push(['box',(i+j)%2?'#d77fa8':'#c96f99',1.05,.04,1.05,-2.62+i*1.05,0,-2.1+j*1.05]);const fl=mesh(f);fl.castShadow=false;
+ const s=textPlane('LIVE','#e0263a',1.5,.55);s.position.set(0,2.95,-2.3);s.rotation.x=-.55;LV.on=s;const s2=textPlane('OFFLINE','#4b3a6e',1.9,.5);s2.position.copy(s.position);s2.rotation.x=-.55;LV.offS=s2;
+ g.add(mesh(p),mesh(l,true),fl,s,s2);glow(g,'#ffd0e8',0,.6,8,.45);g.position.set(LX,0,LZ);g.visible=false;scene.add(g);
+ const a=LV.a=person({geo:personGeo({skin:'#efbd8f',shirt:'#ff4f81',hair:'#7a3b1e',style:1,extra:[['ico','#ffd23f',.16,.16,.16,-.36,1.32,.05],['ico','#ffd23f',.16,.16,.16,.36,1.32,.05],['ico','#19c3b2',.3,.24,.2,.2,1.92,.1],['ico','#19c3b2',.3,.24,.2,-.05,1.95,.1]]}),arm:armG('#efbd8f'),leg:legs[2],s:1.08});a.g.visible=false;a.li=99;
+ LV.ph={x:LX+1.1,z:LZ+4.6,up:1.2,g:{visible:true,scale:{y:1}}};
+ LV.tag=Object.assign(document.createElement('div'),{className:'tag',textContent:'Ate Minerva',hidden:true});lab.append(LV.tag)}
+const liveSay=(c,k)=>{if(ST==1&&Math.abs(LZ-cz)<15)starSay(c,k)};
+function liveClear(){Object.assign(LV,{st:'off',wait:R(14,8),did:false,piles:[6,6,6,6],inc:[0,0,0,0],view:0,sold:0,made:0,dry:0});LV.a.g.visible=LV.a.out=false;LV.tag.hidden=true}
+function liveEnd(){const good=LV.dry<12;LV.st='bye';LV.t=4;LV.did=true;DY.live=good?1:2;liveSay(LV.a,'lbye');if(good)rate(.15);else if(G.hard)rate(-.25);
+  if(ST==1){say(`Live’s over! ${LV.sold} sold for ${peso(LV.made)}${good?'':'. Too many empty piles, though'}`,6,true);chord(good?[523,659,784,1047]:[392,330])}}
+function live(dt){
+  const L=LV,a=L.a,open=liveOpen(),p=player;L.g.visible=open;L.on.visible=L.st=='live';L.offS.visible=L.st!='live';
+  // clothes left in your hands after the live go back where they came from
+  if(p.stack.length&&L.st!='live'&&L.st!='prep'){
+    if(ST!=1){const n=p.stack.length;p.stack=p.stack.filter(t=>{const k=kindOf(t);if(k<0)return true;UK[k].giveBack();return false});if(p.stack.length<n)floatText('Clothes sent back',p.x,2.7,p.z)}
+    else if(p.act<=0)for(const u of UK){const b=u.open&&u.bins.find(b=>near(p,b.x,b.z,1.95)&&b.n+b.inc<24);if(!b)continue;const i=p.stack.findIndex(t=>kindOf(t)==u.no);if(i<0)continue;const f=stackPos(p,i),t=p.stack[i];p.stack.splice(i,1);b.inc++;fly(t,f,()=>[b.x,1,b.z],()=>{b.inc--;b.n++},.22);p.act=.07;break}
+  }
+  if(!open)return;
+  if(L.st=='off'){if(ST!=1||L.did||G.tut<4||FIN.on||!playing)return;L.wait-=dt;
+    if(L.wait>0||WX.on||WX.warn||DN.c||OO.o||G.dayT>DAY-68)return;
+    Object.assign(L,{st:'prep',t:15,piles:[6,6,6,6],inc:[0,0,0,0],view:12,sold:0,made:0,dry:0,next:0,talk:7,com:3});Object.assign(a,{x:5,z:BZ[1]+18,leg:0,v:0,rot:Math.PI});a.g.visible=true;
+    say('Ate Minerva is going live! Grab pieces from all four stalls and fill her piles',8,true);chord([659,784,988,1319]);return}
+  // she walks around the rack to her spot between it and the piles
+  const way=[[5,LZ-1.2],[LX,LZ-1.2]];
+  if(L.st=='bye'){L.t-=dt;if(L.t<2){if(a.out||moveTo(a,5,LZ-1.2,4,dt)){a.out=true;if(moveTo(a,5,BZ[1]+19,4.5,dt)){a.out=false;a.g.visible=false;L.st='off'}}}else a.v=0}
+  else if(a.leg<2){if(moveTo(a,...way[a.leg],4.5,dt))a.leg++}else{a.v=0;a.rot=Math.sin(time*.7)*.35}
+  animate(a,dt,false);if(L.st=='live'&&a.leg>1){a.a1.rotation.x=-1.7+Math.sin(time*7)*.5;a.a2.rotation.x=-.9+Math.sin(time*5)*.4}
+  L.tag.hidden=ST!=1||!a.g.visible||chats.some(b=>b.c==a);place(L.tag,a.x,2.75,a.z);
+  if(L.st!='prep'&&L.st!='live')return;
+  if(ST==1&&p.act<=0){ // drop off first, otherwise pick up
+    if(p.x>LX-4.1&&p.x<LX+4&&p.z>LZ-2.1&&p.z<LZ+2.2){for(let i=p.stack.length-1;i>=0;i--){const k=kindOf(p.stack[i]);if(k<0||L.piles[k]+L.inc[k]>=LCAP)continue;const f=stackPos(p,i),t=p.stack[i];p.stack.splice(i,1);const n=L.piles[k]+L.inc[k]++;fly(t,f,()=>pileAt(k,n),()=>{L.inc[k]--;L.piles[k]++},.24);p.act=.07;tone(520+k*60,.06,'sine',.12);break}}
+    else for(const u of UK){const b=u.bins.find(b=>b.n>0&&near(p,b.x,b.z,1.95));if(!b)continue;const have=p.stack.filter(t=>kindOf(t)==u.no).length+(kindOf(p.pt||'')==u.no?p.inc:0);if(have>=LHOLD)continue;
+      if(p.stack.length+p.inc>=carryCap()){if(full<=0){full=2.5;floatText('Full!',p.x,2.6,p.z)}break}
+      const t=p.pt=u.takeOne(b),k=p.stack.length+p.inc++;fly(t,[b.x,1,b.z],()=>stackPos(p,k),()=>{p.inc--;p.stack.push(t)},.22);p.act=.1;tone(400+p.stack.length*26,.07);break}
+  }
+  L.t-=dt;
+  if(L.st=='prep'){if(L.t<=0){L.st='live';L.t=45;liveSay(a,'lhi');if(ST==1){say('LIVE! Keep all four piles filled',4,true);chord([784,1047])}}return}
+  const empty=L.piles.filter((n,i)=>n+L.inc[i]<1).length;L.view=clamp(L.view+dt*(empty?-7*empty:4),3,220);if(empty)L.dry+=dt;
+  L.next-=dt;if(L.next<=0){L.next=clamp(2.3-L.view/115,.65,2.3);const i=Math.random()*4|0;
+    if(L.piles[i]>0){L.piles[i]--;const amt=Math.round(UK[i].base*(1+.1*lv('price'))*(2+L.view/110));earn(amt);L.sold++;L.made+=amt;G.served++;floatText(pick(['Mine!','Mine!','Mine po!','Grab!','Steal!'])+' +'+peso(amt),pileX(i),2,LZ);fly(LKIND[i]=='pair'?'pair:'+(Math.random()*8|0):pick(UK[i].kinds)+':'+(Math.random()*8|0),pileAt(i,L.piles[i]),()=>[a.x,1.8,a.z],()=>{},.4);if(ST==1)tone(900+i*90,.06,'triangle',.05)}
+    else floatText('Sold out!',pileX(i),2,LZ,'bad')}
+  L.talk-=dt;if(L.talk<=0){L.talk=R(9,6.5);liveSay(a,empty?'lout':'lsell')}
+  L.com-=dt;if(L.com<=0){L.com=R(8,5.5);liveSay(L.ph,'lcom')}
+  if(L.t<=0)liveEnd();
+}
+function drawLive(){
+  if(ST!=1||!LV.g.visible)return;for(let i=0;i<4;i++)for(let k=0;k<(LV.st=='off'||LV.st=='bye'?0:LV.piles[i]);k++)putT(UK[i].kinds[k%UK[i].kinds.length]+':'+((k*3+i*2)%8),...pileAt(i,k),(k%3-1)*.25,.95)}
+function liveBar(){ // shares the slot that online orders use
+  const L=LV;if(!playing||ST!=1||(L.st!='prep'&&L.st!='live'))return false;
+  const held=[0,0,0,0];for(const t of player.stack){const k=kindOf(t);if(k>=0)held[k]++}
+  const sg='L'+L.st+L.piles+held+(L.st=='live'?Math.round(L.view/3):Math.ceil(L.t));
+  if(sg!==OO.sig){OO.sig=sg;$('oo').innerHTML=`<b>${L.st=='live'?'Live '+Math.round(L.view):'Live in '+Math.ceil(L.t)+'s'}</b>`+LKIND.map((t,i)=>`<span class="${L.piles[i]<1?'no':''}"><img alt="${['Clothes','Shoes','Hats','Bags'][i]}" src="${icon[t]}">${L.piles[i]}${held[i]?`<em>+${held[i]}</em>`:''}</span>`).join('')+'<i></i>'}
+  $('oo').hidden=false;$('oo').style.setProperty('--p',L.st=='live'?Math.max(0,L.t/45):1);$('oo').classList.toggle('mad',L.st=='live'&&L.piles.some(n=>n<1));return true}
+
+/* ---------- reviews at the end of the day: only for laughs, picked from what really happened ---------- */
+const DAY0=()=>({on:0,off:0,cat:0,wet:0,mess:0,bare:0,live:0,vip:[]});let DY=DAY0();
+const REV={ // [stars, text, name]
+ good:[[5,'Masarap. Kaya galit ako. Diet ako dapat.','Tita Baby'],[4,'Perfect lahat. Minus one kasi tumaba ako.','Jun-jun'],[3,'Okay naman lahat. Ganito lang talaga ako mag-rate.','Sir Dennis'],[5,'Masarap. Hindi ko sinabi sa asawa ko.','Anonymous (Rodel)'],[5,'Dito ako dinala ng ex ko. Ako na lang ang bumabalik.','Moving On Na'],[5,'Ang bilis! Hindi ako nakapag-isip kung kaya ko ba ’to.','Petsa de Peligro'],[4,'Walang parking. Naglakad ako. Gutom ulit.','Kuya Boyet'],[5,'Nag-date kami dito. Hati kami sa bayad. Hindi na kami.','Ghorl'],[5,'Limang beses na akong last na ’to.','Aling Nena'],[1,'Napindot ko lang. Masarap talaga.','Lolo Ambo'],[5,'Mabait ’yung cashier. Baka type ako.','Assuming 2009'],[4,'Masarap, pero mas masaya ’pag libre.','Friend Mong Buraot'],[5,'Pumunta ako para sa hangin. Umuwi akong may utang.','Dodong'],[5,'Pinapila ko ’yung anak ko. Magaling siyang pumila.','Proud Mama'],[2,'Sobrang sarap. Ayokong dumami ang tao.','Gatekeeper'],[5,'Hindi ko na maalala ’yung problema ko. Pakibalik.','Overthinker 3AM']],
+ lost:[[1,'Pumila ako nang binata pa ako.','Jun-jun'],[1,'Umuwi akong gutom. Nagluto na lang ako. Gutom pa rin.','Kuya Boyet'],[2,'Mahaba ang pila. Nagkaroon ako ng bagong kaibigan.','Aling Nena']],
+ cat:[[5,'Ninakawan ako ng pusa. Babalik ako.','Marites R.'],[5,'Mas marami pang nakain ’yung pusa kaysa sa’kin.','Cat Person Na Ako']],
+ wet:[[2,'Libre ligo. Walang sabon.','Basang Sisiw']],mess:[[2,'Nahanap ko ’yung damit. Nawala ’yung kasama ko.','Lost in Ukay']],bare:[[1,'Nanalo ako. Ng wala.','Boy Tsamba']],
+ on:[[5,'Mainit pa pagdating. ’Yung rider, mainit din ang ulo.','Bebe Ko'],[4,'Kumpleto ’yung order. Nagulat ako.','Work From Home'],[2,'Kulang ng isang fishball. Binilang ko. Ay, kinain ko pala.','Nanay Glo']],
+ off:[[1,'Nasa kabilang kanto lang ako. NASA KABILANG KANTO LANG AKO.','Bebe Ko'],[1,'Na-cancel. Parang plano ng barkada.','Work From Home']],
+ live:[[5,'Nag-mine ako ng bag. Bag pala ng katabi n’ya.','Mhie ng Batangas'],[4,'Joy reserve lang dapat. Napabayad ako.','Viewer No. 12']],liveBad:[[2,'Nag-live nang walang paninda. Nakinig na lang ako.','Silent Viewer']],
+ vgood:[[5,'Guys, legit. Link in bio.','Si Ano']],vbad:[[1,'Hindi ako nakakain. Nakapag-content naman.','Si Ano']],
+ sgood:[[5,'Nabusog ang kaluluwa ko. At ang maleta ko.','Señora Segunda']],sbad:[[2,'Pinagdasal ko kayo. Kulang pa.','Señora Segunda']]};
+const revSeen=[];
+function reviewsToday(){
+  const o=[],get=k=>{const l=REV[k].filter(x=>!o.some(y=>y[2]==x[2])),f=l.filter(x=>!revSeen.includes(x[1])),x=pick(f.length?f:l);if(x)o.push(x)};
+  if(DY.vip.length)get(pick(DY.vip));
+  const ev=[];if(G.lost>=3&&G.lost>G.served*.06)ev.push('lost','lost');if(DY.off)ev.push('off');if(DY.on)ev.push('on');if(DY.live)ev.push(DY.live>1?'liveBad':'live');if(DY.cat)ev.push('cat');if(DY.wet)ev.push('wet');if(DY.mess>25)ev.push('mess');if(DY.bare>4)ev.push('bare');
+  if(ev.length&&Math.random()<.7)get(pick(ev));while(o.length<2)get('good');
+  for(const x of o)revSeen.push(x[1]);while(revSeen.length>12)revSeen.shift();return o.sort(()=>Math.random()-.5)}
+const revHtml=l=>l.map(([n,t,w])=>`<li><b role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</b>${t}<small>${w}</small></li>`).join('');
 
 /* ---------- tables: customers sit, eat and talk ---------- */
 const DINE={ // two people at one table; three-part jokes go back to the first speaker
@@ -1489,7 +1630,7 @@ function catStep(dt){
   }else if(c.st=='walk'){if(catGo(c.tx,c.tz,3.1,dt)||c.t<0){c.st='sit';c.t=R(8,4);if(Math.random()<.4){meow();speak(c,'=Meow.')}}}
   else if(c.st=='heist'){ // caught if you get close before it grabs one
     if(near(p,c.x,c.z,1.7)&&Math.abs(c.z-c.tz)<3){floatText('Hoy!',p.x,2.7,p.z);meow(900,700);c.full=R(45,30);catTo('walk',-6.6,loot.z+3.6,8);c.fast=true}
-    else if(catGo(c.tx,c.tz,3.4,dt)){c.rot=Math.PI;const k=loot.cook.find(k=>k.n>0);if(k||loot.stock>0){const two=G.hard&&Math.random()<.4&&loot.stock+loot.cook[0].n+loot.cook[1].n>=2,n=two?2:1;c.two=two;
+    else if(catGo(c.tx,c.tz,3.4,dt)){c.rot=Math.PI;const k=loot.cook.find(k=>k.n>0);if(k||loot.stock>0){const two=G.hard&&Math.random()<.4&&loot.stock+loot.cook[0].n+loot.cook[1].n>=2,n=two?2:1;c.two=two;DY.cat++;
       for(let i=0;i<n;i++){const q=loot.cook.find(k=>k.n>0);if(q)q.n--;else loot.stock--}
       c.hold=loot.t;if(loot.t=='isaw')G.tot.isaw+=n;else G.tot.food=(G.tot.food||0)+n;floatText({fish:'’Yung fishball!',kik:'’Yung kikiam!',isaw:'’Yung isaw!',cal:'’Yung calamares!'}[loot.t].replace('!',two?'! Dalawa pa!':'!'),c.x,1.8,c.z,'bad');tone(520,.12,'square',.04,900);c.full=G.hard?R(40,28):R(80,55);catTo('steal',-6.7,loot.z+3.8,8)}else{c.st='sit';c.t=3;c.full=10}}
     else if(c.t<0){c.st='sit';c.t=4;c.full=12}
@@ -1561,7 +1702,7 @@ const endS=e=>{if(e.pointerId==stick.id){stick.on=false;stick.x=stick.y=0;joy.hi
 addEventListener('keydown',e=>{if(!$('code').hidden){if(e.key=='Escape')codePanel(false);return}keys[e.key.toLowerCase()]=1;if(/^arrow|^ $/i.test(e.key)&&playing&&$('sheet').hidden)e.preventDefault();if(e.key=='Escape'){sheet(false);if(!$('ask').hidden)$('no').click()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
 /* ---------- player ---------- */
-function blocked(){const b=[];for(const s of stalls){if(!s.open)continue;for(const c of s.cook)if(c.on)b.push([c.x-1.55,c.x+1.55,s.z-3.65,s.z-1.5]);b.push([1.62,2.78,s.z-2.75,s.z+2.75],[TX-.5,TX+.5,s.tz-.5,s.tz+.5])}if(P.open)b.push([1.62,2.78,P.z-2.75,P.z+2.75],[-7.6,-5.8,P.z-2.8,P.z+2.8],[-4.7,.2,P.z-3.5,P.z-2.1]);if(B.open)b.push([1.62,2.78,B.z-2.75,B.z+2.75],[-5.8,0,B.z-3.6,B.z-2.6],[-4.5,-1.3,B.z+3.65,B.z+4.8],[PZ.x-.9,PZ.x+.9,B.z-.2,B.z+1.4],[0,.6,B.z-3.5,B.z-2.9]);if(C.open)b.push([.95,3.45,C.z-2.8,C.z+2.8],[-6,.2,C.z-3.2,C.z-.85]);for(const U of UK)if(U.open){b.push([-5.1,.1,U.z-3.8,U.z-.85]);for(const q of U.bins)b.push([q.x-1.15,q.x+1.15,q.z-.8,q.z+.8])}return b}
+function blocked(){const b=[];if((OO.on||0)>>ST&1){const [x,z]=OT(ST);b.push([x-1.25,x+1.25,z-.5,z+.5])}for(const s of stalls){if(!s.open)continue;for(const c of s.cook)if(c.on)b.push([c.x-1.55,c.x+1.55,s.z-3.65,s.z-1.5]);b.push([1.62,2.78,s.z-2.75,s.z+2.75],[TX-.5,TX+.5,s.tz-.5,s.tz+.5])}if(P.open)b.push([1.62,2.78,P.z-2.75,P.z+2.75],[-7.6,-5.8,P.z-2.8,P.z+2.8],[-4.7,.2,P.z-3.5,P.z-2.1]);if(B.open)b.push([1.62,2.78,B.z-2.75,B.z+2.75],[-5.8,0,B.z-3.6,B.z-2.6],[-4.5,-1.3,B.z+3.65,B.z+4.8],[PZ.x-.9,PZ.x+.9,B.z-.2,B.z+1.4],[0,.6,B.z-3.5,B.z-2.9]);if(C.open)b.push([.95,3.45,C.z-2.8,C.z+2.8],[-6,.2,C.z-3.2,C.z-.85]);if(liveOpen())b.push([LX-3.05,LX+3.05,LZ-.6,LZ+.6],[LX-2.9,LX+2.9,LZ-2.7,LZ-1.95]);for(const U of UK)if(U.open){b.push([-5.1,.1,U.z-3.8,U.z-.85]);for(const q of U.bins)b.push([q.x-1.15,q.x+1.15,q.z-.8,q.z+.8])}return b}
 let dwell=0,payT=0,full=0;
 function playerStep(dt){
   let x=stick.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=stick.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),m=Math.hypot(x,z);
@@ -1573,8 +1714,10 @@ function playerStep(dt){
   p.act-=dt;
   for(const s of stalls){if(!s.open)continue;
     if(p.act<=0){
-      for(const c of s.cook)if(c.on&&near(p,c.x,s.z-.9,1.5)){if(tryPick(p,s,c,carryCap())){p.act=.085;tone(380+p.stack.length*28,.07);if(G.tut==0&&p.stack.length>=2)G.tut=.5}else if(p.stack.length>=carryCap()&&full<=0){full=2.5;floatText('Full!',p.x,2.6,p.z)}break}
-      if(p.act<=0&&byCounter(p,s)&&tryDrop(p,s)){p.act=.07;tone(520-Math.min(12,p.stack.length)*14,.06,'sine',.12);if(G.tut<1)G.tut=1}
+      for(const c of s.cook)if(c.on&&near(p,c.x,s.z-.9,1.5)&&!(s.crew.length&&ooNeed(s.t)>0&&heldOf(p,s.t)>=ooNeed(s.t))){if(tryPick(p,s,c,carryCap())){p.act=.085;tone(380+p.stack.length*28,.07);if(G.tut==0&&p.stack.length>=2)G.tut=.5}else if(p.stack.length>=carryCap()&&full<=0){full=2.5;floatText('Full!',p.x,2.6,p.z)}break}
+      const need=ooNeed(s.t),have=need>0?heldOf(p,s.t):0;
+      if(p.act<=0&&byCounter(p,s)&&have<need){if(takeStock(p,s,carryCap())){p.act=.09;tone(380+p.stack.length*28,.07)}else if(p.stack.length>=carryCap()&&full<=0){full=2.5;floatText('Full!',p.x,2.6,p.z)}}
+      if(p.act<=0&&byCounter(p,s)&&!(need>0&&have<=need)&&tryDrop(p,s)){p.act=.07;tone(520-Math.min(12,p.stack.length)*14,.06,'sine',.12);if(G.tut<1)G.tut=1}
     }
     if(s.till>0&&near(p,2.3,s.z+3.6,1.35)&&!s.cashier)collect(s);
   }
@@ -1608,6 +1751,8 @@ function tutorial(dt,t){
     else if(G.tut==3){tgt=[-5.2,s.z+2.4,.8];h=G.money>=30?'Stand on the pad to hire a helper':'Keep selling, then hire a helper'}
   }
   if(playing&&!tgt&&G.asked[ST]&&allOpen(ST)&&!own(STREETS[ST+1].gate)){const q=gateOf(ST);tgt=[q.x,q.z,.9]}
+  if(playing&&!tgt&&ooReady()){const [x,z]=OT(ST);tgt=[x,z,1.6]}
+  if(playing&&!tgt&&ST==1&&(LV.st=='live'||LV.st=='prep')&&player.stack.some(t=>kindOf(t)>=0))tgt=[LX,LZ,1.9];
   arrow.visible=!!tgt;if(tgt)arrow.position.set(tgt[0],tgt[2]+Math.sin(t*5)*.18,tgt[1]);
   if(sayT>0){sayT-=dt;if(sayT<=0)show('')}else show(h);
 }
@@ -1786,7 +1931,7 @@ function snapLive(){
     fb:B.open?{n:PZ.n,pz:[P.pz+P.pzi,B.pz+B.pzi],till:B.till,air:B.air.map(v=>v<0?0:Math.round(v*100)/100),crew:B.crew.map(a=>hands(a,'plush:0')),q:B.slots.map(q=>q.map(who)),out:B.folk.filter(c=>!c.q.includes(c)).map(who)}:null,
     fc:C.open?{till:C.till,folk:C.folk.map(c=>({...who(c),rdy:!!c.rdy,st:c.done?'out':c.st,t0:0}))}:null,
     fw:FW.open?{a:FW.a,v:FW.v,ride:FW.ride.map(who)}:null,
-    card:closing&&ready?['cardh','cards','cardg','cardb','cardn','cardt','next'].map(i=>[i,$(i).innerHTML,$(i).className,$(i).hidden]):null}));
+    card:closing&&ready?['cardh','cards','cardg','cardb','cardr','cardn','cardt','next'].map(i=>[i,$(i).innerHTML,$(i).className,$(i).hidden]):null}));
 }
 function putLive(L){
   const mk1=(o,x)=>{const c=body(o.li);Object.assign(c,{stack:[],inc:0,got:0,act:0,way:0,x2:false,worn:null,path:null,shown:false,v:0},o,x);c.g.visible=true;return c};
@@ -1820,7 +1965,7 @@ function resume(d){
 function load(d){
   UK.forEach(u=>u.clear());clearP();
   for(const s of stalls){s.groups.forEach(g=>scene.remove(g));s.crew.forEach(a=>scene.remove(a.g));if(s.cashier)scene.remove(s.cashier.g);Object.assign(s,{open:false,stock:0,inc:0,till:0,slots:[[],[],[]],crew:[],cashier:null,groups:[]});s.cook.forEach(c=>Object.assign(c,{on:false,n:0,inc:0,t:0}))}
-  Object.assign(VL,{c:null,hype:0,gos:null,after:0,t:R(110,70)});VL.tag.hidden=true;donyaEnd();breakEnd();
+  Object.assign(VL,{c:null,hype:0,gos:null,after:0,t:R(110,70)});VL.tag.hidden=true;donyaEnd();breakEnd();ooClear();liveClear();DY=DAY0();
   endConvo();endGab();for(const s of stalls)s.seats=[null,null,null,null];
   for(const c of crowd){c.g.visible=false;c.el.remove();c.shown=false;freeBodies.push(c)}crowd.length=0;flies.length=0;pops.length=0;
   const o={s0:1,...(d&&d.own)};let extra=0;
@@ -1853,7 +1998,7 @@ function sim(dt){
     for(const a of s.crew)crewAI(s,a,dt);
     if(s.cashier){animate(s.cashier,dt,false);if(s.till){earn(s.till);s.till=0;tone(880,.05,'triangle',.03)}}
   }
-  if(!FIN.on)books(dt);goalStep();breaks(dt);blogger(dt);catStep(dt);chatter(dt);talkTable(dt);staffTalk(dt);weather(dt);UK.forEach(u=>u.step(dt));peryaStep(dt);balloonStep(dt);colorStep(dt);wheelStep(dt);spawner(dt);rush(dt);customers(dt);
+  if(!FIN.on)books(dt);goalStep();breaks(dt);blogger(dt);online(dt);live(dt);if(UK.some(u=>u.open&&u.sn==ST&&u.messy()))DY.mess+=dt;catStep(dt);chatter(dt);talkTable(dt);staffTalk(dt);weather(dt);UK.forEach(u=>u.step(dt));peryaStep(dt);balloonStep(dt);colorStep(dt);wheelStep(dt);spawner(dt);rush(dt);customers(dt);
   for(let i=flies.length-1;i>=0;i--){const f=flies[i];f.t+=dt/f.dur;if(f.t>=1){flies.splice(i,1);f.done()}}
   for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.t+=dt*2.4;const t=Math.min(1,p.t),k=1+2.7*(t-1)**3+1.7*(t-1)**2;p.g.scale.setScalar(Math.max(.01,k));if(p.t>=1)pops.splice(i,1)}
   for(const p of pads){p.m.visible=!own(p.id)&&!!p.show();if(p.m.visible){const v=Math.ceil(G.paid[p.id]||0);if(v!==p.last){p.last=v;p.draw()}}}
@@ -1868,7 +2013,7 @@ function draw(dt){
   }
   const hold=a=>{if(a.st=='eat')return;let y=.92;const f=.58,bx=a.x+Math.sin(a.rot)*f,bz=a.z+Math.cos(a.rot)*f;a.stack.forEach((t,i)=>{const b=(a.v||0)*i*i*.0009;putT(t,bx-Math.sin(a.rot)*b,y,bz-Math.cos(a.rot)*b,a.rot);y+=TYPES[t].h})};
   if(ST==0&&CAT.hold)putT(CAT.hold,CAT.x+Math.sin(CAT.rot)*.66,CAT.st=='eat'?.02:.5,CAT.z+Math.cos(CAT.rot)*.66,CAT.rot,.75);if(ST==0&&CAT.hold&&CAT.two)putT(CAT.hold,CAT.x+Math.sin(CAT.rot)*.66,CAT.st=='eat'?.2:.68,CAT.z+Math.cos(CAT.rot)*.66,CAT.rot+.5,.75);
-  hold(player);for(const s of stalls)s.crew.forEach(hold);crowd.forEach(hold);if(DN.c)hold(DN.c);drawTwinkle();if(ST==1)for(const u of UK){u.crew.forEach(hold);u.shop.forEach(hold);u.draw()}for(const s of[P,B,C]){s.crew.forEach(hold);s.folk.forEach(hold)}drawFair();drawMeals();if(P.open){for(const f of P.field)put(inst.ball,...f);for(let i=0;i<P.stock;i++)put(inst.ball,...stockPos(P,i));const n=Math.min(60,Math.ceil(P.till/350));for(let i=0;i<n;i++)put(inst.cash,1.97+(i%2)*.62,.08+(i/6|0)*.09,P.z+3.25+((i/2|0)%3)*.35)}
+  hold(player);for(const s of stalls)s.crew.forEach(hold);crowd.forEach(hold);if(DN.c)hold(DN.c);drawTwinkle();drawOnline();drawLive();if(ST==1)for(const u of UK){u.crew.forEach(hold);u.shop.forEach(hold);u.draw()}for(const s of[P,B,C]){s.crew.forEach(hold);s.folk.forEach(hold)}drawFair();drawMeals();if(P.open){for(const f of P.field)put(inst.ball,...f);for(let i=0;i<P.stock;i++)put(inst.ball,...stockPos(P,i));const n=Math.min(60,Math.ceil(P.till/350));for(let i=0;i<n;i++)put(inst.cash,1.97+(i%2)*.62,.08+(i/6|0)*.09,P.z+3.25+((i/2|0)%3)*.35)}
   for(const f of flies){const b=f.to(),t=Math.min(1,f.t);putT(f.type,f.a[0]+(b[0]-f.a[0])*t,f.a[1]+(b[1]-f.a[1])*t+Math.sin(t*Math.PI)*.9,f.a[2]+(b[2]-f.a[2])*t,t*4)}
   const cooks=[];for(const s of stalls)if(s.open&&'fish kik isaw cal coffee'.includes(s.t)&&s.sn==ST)for(const c of s.cook)if(c.on)cooks.push([c.x,s.z-2.9]);
   puffs.forEach((p,i)=>{p.t+=dt*.45;if(p.t>1)p.t-=1;const c=cooks[i%cooks.length];if(c)put(smoke,c[0]+Math.sin(i*2.4+p.t*3)*.8,1.5+p.t*1.6+(p.t>.4?.3:0),c[1]+.9+p.t*.4,i,.12+p.t*.4)});
@@ -1921,7 +2066,7 @@ function start(hot){
   if(back){go(true);if(!closing)say('Right where you left off',4,true)}requestAnimationFrame(loop);
 }
 window.claude?.hot?.snapshot(()=>({G:stamp()}));
-window.nm={codeOf,readCode,snapLive,resume,saveAll,ONLY,STAFF,STAFF2,get gab(){return gab},myStall,HARD,clock,wageOf2:wageOf,patMax,get hardOpen(){return hardOpen},FIN,UPS2:UPS,get AC(){return AC},get stale(){return stale},askCheck,books,freeBodies,flies,floats,chats,asks,pops,closeDay,get closing(){return closing},get ST(){return ST},CAT,newGoal,goalText,blocked,DUO,DINE,get convo(){return convo},wageOf,chats,LINES,said,wages,UPS,allOpen,TUNES,MU,FORM,musicInit,playStep,WX,zones,UK,P,B,C,PZ,FW,TOTAL,rollDice,VL,BRK,DN,helpers,VTALK,get crown(){return crownOpen},travel,get G(){return G},stalls,crowd,player,pads,sim,draw,go,load,stick,get info(){return renderer.info.render}};
+window.nm={codeOf,readCode,snapLive,resume,saveAll,ONLY,STAFF,STAFF2,get gab(){return gab},myStall,HARD,clock,wageOf2:wageOf,patMax,get hardOpen(){return hardOpen},FIN,UPS2:UPS,get AC(){return AC},get stale(){return stale},askCheck,books,freeBodies,flies,floats,chats,asks,pops,closeDay,get closing(){return closing},get ST(){return ST},CAT,newGoal,goalText,blocked,DUO,DINE,get convo(){return convo},wageOf,chats,LINES,said,wages,UPS,allOpen,TUNES,MU,FORM,musicInit,playStep,WX,zones,UK,P,B,C,PZ,FW,TOTAL,rollDice,VL,BRK,DN,OO,OT,REV,LV,LX,LZ,kindOf,reviewsToday,get DY(){return DY},ooStart,helpers,VTALK,get crown(){return crownOpen},travel,get G(){return G},stalls,crowd,player,pads,sim,draw,go,load,stick,get info(){return renderer.info.render}};
 const boot=()=>window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 Promise.race([document.fonts?document.fonts.load('900 40px Rubik','A₱'):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>0).then(idbGet).then(t=>{dbSave=t;boot()});
 }
